@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,281 +6,1100 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>dani's OLA's Class Showcase Wall</title>
 
-  <!-- =====================================================================
-       STYLE (CSS) — this controls how everything LOOKS.
-       Easiest place to start: change the colors and fonts in :root below.
-       ===================================================================== -->
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Permanent+Marker&display=swap');
+
+    /* =========================
+       COLOR THEMES
+       ========================= */
+
     :root {
-      --bg: #f6f3ee;
-      --card: #ffffff;
-      --ink: #1f1d1a;
-      --muted: #6f6a63;
-      --accent: #c2410c;
-      --input: #ffffff;
-      --border: #d6d0c7;
-      --tag: #f1ebe3;
+      --bg: #f8f0df;
+      --card: #fffdf5;
+      --ink: #24221f;
+      --muted: #746d61;
+      --accent: #e95b32;
+      --secondary: #f9d65c;
+      --tertiary: #b9d9c3;
+      --input: #fffdf5;
+      --border: #24221f;
+      --grid: rgba(60, 45, 20, .07);
       --button-text: #ffffff;
-      --radius: 14px;
-      --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --shadow: #24221f;
+      --font: 'Space Grotesk', sans-serif;
+      --mono: 'Space Mono', monospace;
+      --hand: 'Permanent Marker', cursive;
     }
 
-    /* ---------- NEW: Color themes ---------- */
-
-    /* Dark mode */
     body[data-theme="dark"] {
-      --bg: #171717;
-      --card: #292929;
-      --ink: #f5f5f5;
-      --muted: #b5b5b5;
-      --accent: #fb923c;
-      --input: #383838;
-      --border: #525252;
-      --tag: #404040;
-      --button-text: #171717;
+      --bg: #17171c;
+      --card: #282830;
+      --ink: #f6f2e8;
+      --muted: #b9b5c5;
+      --accent: #ff935c;
+      --secondary: #c4b5fd;
+      --tertiary: #354c43;
+      --input: #202027;
+      --border: #c8c3d3;
+      --grid: rgba(255,255,255,.045);
+      --button-text: #17171c;
+      --shadow: #08080a;
     }
 
-    /* Pink mode */
     body[data-theme="pink"] {
-      --bg: #fce7f3;
+      --bg: #fce0ed;
       --card: #fff5fa;
-      --ink: #831843;
-      --muted: #9d4770;
-      --accent: #db2777;
-      --input: #ffffff;
-      --border: #f9a8d4;
-      --tag: #fbcfe8;
+      --ink: #68143e;
+      --muted: #99516f;
+      --accent: #d91c70;
+      --secondary: #ffb7d5;
+      --tertiary: #e7d5ff;
+      --input: #fffafd;
+      --border: #68143e;
+      --grid: rgba(150,20,80,.07);
       --button-text: #ffffff;
+      --shadow: #a83d70;
     }
 
-    /* Green mode */
     body[data-theme="green"] {
-      --bg: #e8f3e8;
-      --card: #f8fff8;
-      --ink: #14532d;
-      --muted: #52745c;
-      --accent: #15803d;
-      --input: #ffffff;
-      --border: #a7c9ac;
-      --tag: #d1e7d5;
+      --bg: #e3edda;
+      --card: #f9fff0;
+      --ink: #23432c;
+      --muted: #55745a;
+      --accent: #327749;
+      --secondary: #d4e889;
+      --tertiary: #b7d7bb;
+      --input: #f9fff0;
+      --border: #23432c;
+      --grid: rgba(20,80,30,.07);
       --button-text: #ffffff;
+      --shadow: #23432c;
     }
 
-    /* Duke Blue mode */
     body[data-theme="duke"] {
-      --bg: #e8eef9;
-      --card: #ffffff;
+      --bg: #dfe8fa;
+      --card: #f8faff;
       --ink: #012169;
-      --muted: #52678c;
+      --muted: #52658c;
       --accent: #012169;
-      --input: #f8faff;
-      --border: #a8b9d8;
-      --tag: #dbe5f7;
+      --secondary: #a9c7ff;
+      --tertiary: #c7d8fa;
+      --input: #ffffff;
+      --border: #012169;
+      --grid: rgba(1,33,105,.07);
       --button-text: #ffffff;
+      --shadow: #012169;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       margin: 0;
       font-family: var(--font);
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 24px 24px;
       color: var(--ink);
       line-height: 1.5;
-      transition: background-color .25s, color .25s;
+      transition: background-color .35s, color .35s;
+      overflow-x: hidden;
     }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--button-text);
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button, select {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    /* =========================
+       TOP ANNOUNCEMENT TAPE
+       ========================= */
+
+    .ticker {
+      background: var(--ink);
+      color: var(--bg);
+      overflow: hidden;
+      border-bottom: 2px solid var(--border);
+      padding: 10px 0;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker 30s linear infinite;
+    }
+
+    .ticker-group {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+    }
+
+    .ticker span {
+      font-family: var(--mono);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      white-space: nowrap;
+      padding: 0 20px;
+    }
+
+    .ticker:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* =========================
+       HERO SECTION
+       ========================= */
 
     header {
-      padding: 2rem 1rem 1rem;
+      position: relative;
+      max-width: 1300px;
+      margin: auto;
+      padding: 65px 25px 40px;
       text-align: center;
+      isolation: isolate;
     }
 
-    header h1 { margin: 0; font-size: 2.2rem; }
-    header p { margin: .25rem 0 0; color: var(--muted); }
-
-    /* ---------- NEW: Theme selector ---------- */
-    .theme-selector {
-      max-width: 220px;
-      margin: 1rem auto 0;
+    .edition {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      border: 1.5px solid var(--border);
+      padding: 7px 15px;
+      transform: rotate(-3deg);
+      background: var(--card);
+      margin-bottom: 25px;
+      box-shadow: 3px 3px 0 var(--shadow);
     }
 
-    .theme-selector label {
-      text-align: center;
+    .signature {
+      font-family: var(--hand);
+      color: var(--accent);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1;
+      transform: rotate(-7deg);
+      display: inline-block;
+      margin-bottom: 12px;
+      animation: signature-in .7s ease-out both;
     }
+
+    @keyframes signature-in {
+      from {
+        opacity: 0;
+        transform: rotate(-18deg) scale(.7);
+      }
+      to {
+        opacity: 1;
+        transform: rotate(-7deg) scale(1);
+      }
+    }
+
+    header h1 {
+      font-size: clamp(2.8rem, 8vw, 7rem);
+      font-weight: 700;
+      line-height: .94;
+      letter-spacing: -.075em;
+      margin: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .highlight {
+      display: inline-block;
+      position: relative;
+      color: var(--ink);
+    }
+
+    .highlight::after {
+      content: "";
+      position: absolute;
+      bottom: 3px;
+      left: -3%;
+      width: 106%;
+      height: 28%;
+      background: var(--secondary);
+      transform: rotate(-2deg);
+      z-index: -1;
+      animation: underline-in .8s .2s both;
+      transform-origin: left;
+    }
+
+    @keyframes underline-in {
+      from { scale: 0 1; }
+      to { scale: 1 1; }
+    }
+
+    .subtitle {
+      max-width: 520px;
+      margin: 25px auto;
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    .decoration {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .star-one {
+      top: 65px;
+      left: 10%;
+      font-size: 65px;
+      color: var(--accent);
+      animation: spin 18s linear infinite;
+    }
+
+    .star-two {
+      right: 10%;
+      top: 150px;
+      font-size: 75px;
+      color: var(--accent);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .star-three {
+      bottom: 50px;
+      left: 17%;
+      font-size: 35px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .smiley {
+      right: 16%;
+      bottom: 35px;
+      background: var(--secondary);
+      color: var(--ink);
+      border: 2px solid var(--border);
+      border-radius: 50%;
+      width: 65px;
+      height: 65px;
+      display: grid;
+      place-items: center;
+      font-size: 42px;
+      box-shadow: 4px 4px 0 var(--shadow);
+      animation: wobble 5s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-8deg); }
+      50% { transform: translateY(-15px) rotate(8deg); }
+    }
+
+    @keyframes wobble {
+      0%, 100% { transform: rotate(-12deg); }
+      50% { transform: rotate(12deg); }
+    }
+
+    /* =========================
+       THEME SWITCHER
+       ========================= */
+
+    .theme-panel {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 18px;
+      background: var(--card);
+      border: 2px solid var(--border);
+      box-shadow: 4px 4px 0 var(--shadow);
+      border-radius: 40px;
+      margin-top: 10px;
+    }
+
+    .theme-label {
+      font-family: var(--mono);
+      font-size: .65rem;
+      font-weight: 700;
+      margin-right: 5px;
+      letter-spacing: 1px;
+    }
+
+    .theme-dot {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      position: relative;
+      transition: transform .2s;
+    }
+
+    .theme-dot:hover {
+      transform: translateY(-5px) rotate(15deg);
+    }
+
+    .theme-dot.active::after {
+      content: "✓";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 700;
+      text-shadow: 0 1px 4px #000;
+    }
+
+    .theme-dot[data-color="original"] {
+      background: #e95b32;
+    }
+
+    .theme-dot[data-color="dark"] {
+      background: #292932;
+    }
+
+    .theme-dot[data-color="pink"] {
+      background: #ec4899;
+    }
+
+    .theme-dot[data-color="green"] {
+      background: #458557;
+    }
+
+    .theme-dot[data-color="duke"] {
+      background: #012169;
+    }
+
+    #theme-name {
+      font-family: var(--mono);
+      font-size: .7rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    /* =========================
+       MAIN LAYOUT
+       ========================= */
 
     main {
-      max-width: 1100px;
+      max-width: 1350px;
       margin: 0 auto;
-      padding: 1rem;
+      padding: 30px 30px 80px;
       display: grid;
-      grid-template-columns: 320px 1fr;
-      gap: 1.5rem;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 40px;
       align-items: start;
     }
 
-    @media (max-width: 800px) {
-      main { grid-template-columns: 1fr; }
-      form { position: static; }
-    }
+    /* =========================
+       SUBMISSION FORM
+       ========================= */
 
-    /* ---------- The "new post" form ---------- */
     form {
       background: var(--card);
-      padding: 1.25rem;
-      border-radius: var(--radius);
-      box-shadow: 0 1px 3px rgba(0,0,0,.08);
+      padding: 25px;
+      border: 2px solid var(--border);
+      box-shadow: 7px 7px 0 var(--shadow);
       position: sticky;
-      top: 1rem;
+      top: 30px;
+      border-radius: 3px;
+      animation: appear .6s ease-out both;
     }
 
-    form h2 { margin-top: 0; font-size: 1.2rem; }
+    .tape {
+      position: absolute;
+      width: 110px;
+      height: 28px;
+      top: -15px;
+      left: calc(50% - 55px);
+      background: var(--secondary);
+      opacity: .85;
+      transform: rotate(-5deg);
+      border-left: 3px dotted var(--border);
+      border-right: 3px dotted var(--border);
+    }
+
+    .form-number {
+      font-family: var(--mono);
+      color: var(--muted);
+      font-size: .7rem;
+      letter-spacing: 2px;
+    }
+
+    form h2 {
+      font-size: 2rem;
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+      margin: 10px 0;
+    }
+
+    .form-description {
+      color: var(--muted);
+      font-size: .85rem;
+      margin-bottom: 20px;
+    }
 
     label {
       display: block;
-      font-size: .85rem;
-      font-weight: 600;
-      margin: .75rem 0 .25rem;
+      font-family: var(--mono);
+      font-size: .7rem;
+      font-weight: 700;
+      margin: 16px 0 6px;
+      letter-spacing: .4px;
     }
 
     input, select, textarea {
       width: 100%;
-      padding: .55rem .65rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font: inherit;
       background: var(--input);
       color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 4px;
+      padding: 11px;
+      transition: box-shadow .2s, transform .2s;
     }
 
-    textarea { min-height: 110px; resize: vertical; }
+    input:focus, textarea:focus, select:focus {
+      box-shadow: 3px 3px 0 var(--accent);
+    }
 
-    button {
-      font: inherit;
-      cursor: pointer;
-      border: none;
-      border-radius: 999px;
-      padding: .55rem 1.1rem;
+    input::placeholder,
+    textarea::placeholder {
+      color: var(--muted);
+      opacity: .75;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .submit-button {
       background: var(--accent);
       color: var(--button-text);
-      font-weight: 600;
+      border: 2px solid var(--border);
+      padding: 13px;
+      width: 100%;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 4px 4px 0 var(--shadow);
+      margin-top: 22px;
+      transition: transform .2s, box-shadow .2s;
     }
 
-    button:disabled { opacity: .5; cursor: wait; }
-    form button { margin-top: 1rem; width: 100%; }
+    .submit-button:hover:not(:disabled) {
+      transform: translate(-2px, -3px);
+      box-shadow: 6px 7px 0 var(--shadow);
+    }
+
+    .submit-button:active:not(:disabled) {
+      transform: translate(4px, 4px);
+      box-shadow: none;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: wait;
+    }
 
     #status {
-      font-size: .85rem;
+      font-family: var(--mono);
+      font-size: .7rem;
       color: var(--muted);
       min-height: 1.2em;
-      margin-top: .5rem;
+      margin-top: 12px;
     }
 
-    #status.error { color: #dc2626; }
+    #status.error {
+      color: var(--accent);
+      font-weight: 700;
+    }
 
-    /* ---------- Filter dropdown ---------- */
+    /* =========================
+       GALLERY TOOLBAR
+       ========================= */
+
+    .gallery {
+      min-width: 0;
+    }
+
+    .gallery-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 18px;
+    }
+
+    .gallery-heading h2 {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1;
+      letter-spacing: -2px;
+      margin: 0;
+    }
+
+    .gallery-heading h2 span {
+      color: var(--accent);
+    }
+
+    .live-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: .65rem;
+      letter-spacing: 1px;
+    }
+
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: pulse 2s infinite;
+    }
+
+    .live-dot.offline {
+      background: var(--muted);
+      animation: none;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(34,197,94,.6); }
+      70% { box-shadow: 0 0 0 9px rgba(34,197,94,0); }
+      100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+    }
+
     .filter-bar {
-      background: var(--card);
-      padding: 1rem 1.1rem;
-      border-radius: var(--radius);
-      box-shadow: 0 1px 3px rgba(0,0,0,.08);
-      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      border-top: 2px solid var(--border);
+      border-bottom: 2px solid var(--border);
+      padding: 15px 0;
+      margin-bottom: 30px;
     }
 
-    .filter-bar label {
-      margin-top: 0;
+    .filter-control {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
-    /* ---------- The wall of posts ---------- */
+    .filter-control label {
+      margin: 0;
+    }
+
+    .filter-control select {
+      width: auto;
+      max-width: 100%;
+      padding: 8px 12px;
+      box-shadow: 3px 3px 0 var(--shadow);
+    }
+
+    #post-count {
+      font-family: var(--mono);
+      font-size: .75rem;
+      color: var(--muted);
+    }
+
+    /* =========================
+       SCRAPBOOK POST CARDS
+       ========================= */
+
     #wall {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1rem;
+      grid-template-columns:
+        repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+      gap: 25px;
+      align-items: start;
     }
 
     .post {
+      position: relative;
       background: var(--card);
-      border-radius: var(--radius);
-      padding: 1rem 1.1rem;
-      box-shadow: 0 1px 3px rgba(0,0,0,.08);
+      border: 2px solid var(--border);
+      padding: 20px;
+      box-shadow: 5px 5px 0 var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: .4rem;
+      gap: 10px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .post.enter {
+      animation: card-in .45s ease-out both;
+      animation-delay: var(--delay, 0ms);
+    }
+
+    .post:nth-child(3n + 1) {
+      --tilt: -1.2deg;
+    }
+
+    .post:nth-child(3n + 2) {
+      --tilt: 1.2deg;
+    }
+
+    .post:nth-child(3n) {
+      --tilt: -.5deg;
+    }
+
+    .post:hover {
+      transform: rotate(0) translateY(-6px);
+      box-shadow: 8px 11px 0 var(--shadow);
+      z-index: 2;
+    }
+
+    @keyframes card-in {
+      from {
+        opacity: 0;
+        transform: translateY(25px) rotate(-3deg);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) rotate(var(--tilt, 0deg));
+      }
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        translate: 0 20px;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    .post-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .post .kind {
-      align-self: flex-start;
-      font-size: .7rem;
+      font-family: var(--mono);
+      font-size: .65rem;
       text-transform: uppercase;
-      letter-spacing: .06em;
       font-weight: 700;
-      padding: .15rem .55rem;
-      border-radius: 999px;
-      background: var(--tag);
-      color: var(--muted);
+      letter-spacing: 1px;
+      padding: 5px 9px;
+      border: 1px solid var(--border);
+      background: var(--secondary);
+      color: var(--ink);
+      transform: rotate(-2deg);
     }
 
-    .post h3 { margin: 0; font-size: 1.1rem; }
-    .post .body { margin: 0; white-space: pre-wrap; }
-    .post img { width: 100%; border-radius: 8px; }
-    .post a { color: var(--accent); word-break: break-all; }
+    .post[data-kind="song"] .kind,
+    .post[data-kind="data"] .kind {
+      background: var(--tertiary);
+    }
+
+    .post[data-kind="image"] .kind {
+      background: var(--accent);
+      color: var(--button-text);
+    }
+
+    .post-icon {
+      font-size: 1.5rem;
+    }
+
+    .post h3 {
+      font-size: 1.5rem;
+      line-height: 1.15;
+      letter-spacing: -.8px;
+      margin: 5px 0;
+    }
+
+    .post .body {
+      margin: 0;
+      font-size: .95rem;
+      white-space: pre-wrap;
+    }
+
+    .post img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: contain;
+      border: 1.5px solid var(--border);
+      padding: 5px;
+      background: var(--input);
+    }
+
+    .post a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px dashed currentColor;
+      align-self: flex-start;
+      font-size: .85rem;
+    }
+
+    .post a:hover {
+      border-bottom-style: solid;
+    }
 
     .post footer {
-      margin-top: auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
+      border-top: 1px dashed var(--border);
+      margin-top: 10px;
+      padding-top: 14px;
+    }
+
+    .author {
+      font-weight: 700;
       font-size: .8rem;
+    }
+
+    .date {
+      font-family: var(--mono);
+      font-size: .6rem;
       color: var(--muted);
-      padding-top: .5rem;
+      margin-top: 3px;
     }
 
     .like {
+      flex-shrink: 0;
       background: transparent;
       color: var(--accent);
-      border: 1px solid currentColor;
-      padding: .2rem .7rem;
+      border: 1.5px solid currentColor;
+      border-radius: 30px;
+      padding: 5px 12px;
+      font-weight: 700;
+      transition: transform .2s, background .2s, color .2s;
     }
+
+    .like:hover:not(:disabled) {
+      transform: scale(1.12);
+      background: var(--accent);
+      color: var(--button-text);
+    }
+
+    .like.pop {
+      animation: heart-pop .4s ease;
+    }
+
+    @keyframes heart-pop {
+      0%, 100% { transform: scale(1); }
+      40% { transform: scale(1.4) rotate(-10deg); }
+      70% { transform: scale(.9) rotate(8deg); }
+    }
+
+    /* =========================
+       CONFETTI
+       ========================= */
+
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 18px;
+      animation: burst .8s ease-out forwards;
+    }
+
+    @keyframes burst {
+      from {
+        transform: translate(-50%, -50%) scale(.5);
+        opacity: 1;
+      }
+      to {
+        transform:
+          translate(var(--x), var(--y))
+          rotate(var(--rotation))
+          scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* =========================
+       EMPTY STATE
+       ========================= */
 
     .empty {
-      color: var(--muted);
-      text-align: center;
       grid-column: 1 / -1;
+      text-align: center;
+      color: var(--muted);
+      padding: 50px 20px;
+      border: 2px dashed var(--border);
+      background: var(--card);
+      font-family: var(--mono);
+      font-size: .85rem;
     }
 
-    @media (max-width: 800px) {
-      form { position: static; }
+    /* =========================
+       PAGE FOOTER
+       ========================= */
+
+    .page-footer {
+      border-top: 2px solid var(--border);
+      padding: 30px 20px;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: .7rem;
+      color: var(--muted);
+    }
+
+    .footer-signature {
+      font-family: var(--hand);
+      font-size: 1.8rem;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 45px;
+      height: 45px;
+      background: var(--secondary);
+      color: var(--ink);
+      border: 2px solid var(--border);
+      box-shadow: 3px 3px 0 var(--shadow);
+      font-size: 1.4rem;
+      font-weight: 700;
+      z-index: 10;
+      transition: transform .2s;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-4px);
+    }
+
+    /* =========================
+       MOBILE RESPONSIVENESS
+       ========================= */
+
+    @media (max-width: 850px) {
+      main {
+        grid-template-columns: 1fr;
+        padding: 20px 20px 60px;
+        gap: 40px;
+      }
+
+      form {
+        position: relative;
+        top: 0;
+      }
+
+      header {
+        padding-top: 45px;
+      }
+
+      .decoration {
+        font-size: 30px;
+      }
+
+      .star-one {
+        left: 5%;
+        top: 40px;
+      }
+
+      .star-two {
+        right: 5%;
+        top: 100px;
+      }
+
+      .star-three, .smiley {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 3rem;
+      }
+
+      .theme-panel {
+        gap: 7px;
+        padding: 10px;
+      }
+
+      .theme-label {
+        width: 100%;
+      }
+
+      .filter-control {
+        flex-wrap: wrap;
+      }
+
+      .post {
+        transform: none;
+      }
+    }
+
+    /* Respect reduced-motion accessibility settings. */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
 </head>
+
 <body>
 
-  <!-- =====================================================================
-       STRUCTURE (HTML) — this is WHAT is on the page.
-       ===================================================================== -->
-  <header>
-    <!-- TRY: make this your own title -->
-    <h1>dani's OLA's Class Showcase Wall</h1>
-    <p>Stories, songs, images and data sites made this semester.</p>
+  <!-- ANIMATED ANNOUNCEMENT BANNER -->
 
-    <!-- NEW: Theme selection dropdown -->
-    <div class="theme-selector">
-      <label for="theme">Choose your theme</label>
-      <select id="theme">
-        <option value="original">☀️ Original mode</option>
-        <option value="dark">🌙 Dark mode</option>
-        <option value="pink">🌸 Pink mode</option>
-        <option value="green">🌿 Green mode</option>
-        <option value="duke">💙 Duke Blue mode</option>
-      </select>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <div class="ticker-group">
+        <span>✳ MADE BY US</span>
+        <span>★ THE CLASS COLLECTION</span>
+        <span>✿ CREATE SOMETHING COOL</span>
+        <span>♡ SUPPORT YOUR CLASSMATES</span>
+        <span>✦ GOOD IDEAS LIVE HERE</span>
+      </div>
+      <div class="ticker-group">
+        <span>✳ MADE BY US</span>
+        <span>★ THE CLASS COLLECTION</span>
+        <span>✿ CREATE SOMETHING COOL</span>
+        <span>♡ SUPPORT YOUR CLASSMATES</span>
+        <span>✦ GOOD IDEAS LIVE HERE</span>
+      </div>
     </div>
+  </div>
+
+  <!-- HERO -->
+
+  <header>
+    <div class="decoration star-one" aria-hidden="true">✳</div>
+    <div class="decoration star-two" aria-hidden="true">✧</div>
+    <div class="decoration star-three" aria-hidden="true">✦</div>
+    <div class="decoration smiley" aria-hidden="true">☺</div>
+
+    <div class="edition">
+      THE CLASS COLLECTION / VOL. 01
+    </div>
+
+    <div>
+      <span class="signature">dani's</span>
+    </div>
+
+    <h1>
+      OLA's Class<br>
+      <span class="highlight">Showcase Wall.</span>
+    </h1>
+
+    <p class="subtitle">
+      A little corner of the internet for everything
+      we've imagined, created, and made this semester.
+      Stay curious. Make cool stuff. ♡
+    </p>
+
+    <!-- THEME SWITCHER -->
+
+    <div class="theme-panel" role="group" aria-label="Color themes">
+      <span class="theme-label">PICK YOUR VIBE</span>
+
+      <button
+        class="theme-dot"
+        data-color="original"
+        title="Original mode"
+        aria-label="Original mode"
+        aria-pressed="false">
+      </button>
+
+      <button
+        class="theme-dot"
+        data-color="dark"
+        title="Dark mode"
+        aria-label="Dark mode"
+        aria-pressed="false">
+      </button>
+
+      <button
+        class="theme-dot"
+        data-color="pink"
+        title="Pink mode"
+        aria-label="Pink mode"
+        aria-pressed="false">
+      </button>
+
+      <button
+        class="theme-dot"
+        data-color="green"
+        title="Green mode"
+        aria-label="Green mode"
+        aria-pressed="false">
+      </button>
+
+      <button
+        class="theme-dot"
+        data-color="duke"
+        title="Duke Blue mode"
+        aria-label="Duke Blue mode"
+        aria-pressed="false">
+      </button>
+    </div>
+
+    <div id="theme-name">Original mode</div>
   </header>
 
   <main>
-    <form id="post-form">
-      <h2>Add your work</h2>
 
-      <label for="author">First name</label>
-      <input id="author" maxlength="30" required />
+    <!-- SUBMISSION FORM -->
+
+    <form id="post-form">
+      <div class="tape" aria-hidden="true"></div>
+
+      <span class="form-number">01 / CONTRIBUTE</span>
+
+      <h2>Made<br>something?</h2>
+
+      <p class="form-description">
+        Don't let it sit in your downloads folder.
+        Put it on the wall!
+      </p>
+
+      <label for="author">YOUR FIRST NAME</label>
+      <input
+        id="author"
+        maxlength="30"
+        placeholder="Your name..."
+        required
+      />
 
       <label for="kind">What is it?</label>
       <!-- DATABASE: do not change the value="..." parts. The database only
@@ -292,89 +1112,231 @@
         <option value="other">Other</option>
       </select>
 
-      <label for="title">Title</label>
-      <input id="title" maxlength="100" required />
+      <label for="title">GIVE IT A TITLE</label>
+      <input
+        id="title"
+        maxlength="100"
+        placeholder="My masterpiece..."
+        required
+      />
 
-      <label for="body">Text (optional — an excerpt, a description…)</label>
-      <textarea id="body" maxlength="2000"></textarea>
+      <label for="body">TELL US ABOUT IT</label>
+      <textarea
+        id="body"
+        maxlength="2000"
+        placeholder="The story behind your creation..."
+      ></textarea>
 
-      <label for="link">Link (optional, must start with https://)</label>
-      <input id="link" type="url" maxlength="500" placeholder="https://…" />
+      <label for="link">DROP A LINK (OPTIONAL)</label>
+      <input
+        id="link"
+        type="url"
+        maxlength="500"
+        placeholder="https://..."
+      />
 
-      <button type="submit">Post to the wall</button>
-      <div id="status"></div>
+      <button type="submit" class="submit-button">
+        Put it on the wall ↗
+      </button>
+
+      <div id="status" role="status"></div>
     </form>
 
-    <div>
-      <!-- Dropdown to filter existing posts by kind -->
+    <!-- GALLERY -->
+
+    <div class="gallery">
+
+      <div class="gallery-heading">
+        <h2>The Wall<span>✳</span></h2>
+
+        <div class="live-badge">
+          <span class="live-dot offline" id="live-dot"></span>
+          <span id="live-status">CONNECTING</span>
+        </div>
+      </div>
+
       <div class="filter-bar">
-        <label for="filter-kind">Filter posts by kind</label>
-        <select id="filter-kind" disabled>
-          <option value="all">All posts</option>
-          <option value="story">Story</option>
-          <option value="song">Song / video</option>
-          <option value="image">Image</option>
-          <option value="data">Data website</option>
-          <option value="other">Other</option>
-        </select>
+
+        <div class="filter-control">
+          <label for="filter-kind">EXPLORE /</label>
+
+          <select id="filter-kind" disabled>
+            <option value="all">Everything</option>
+            <option value="story">Stories</option>
+            <option value="song">Songs / videos</option>
+            <option value="image">Images</option>
+            <option value="data">Data websites</option>
+            <option value="other">Other creations</option>
+          </select>
+        </div>
+
+        <span id="post-count" aria-live="polite">
+          Loading creations...
+        </span>
+
       </div>
 
       <section id="wall">
-        <p class="empty">Loading…</p>
+        <p class="empty">
+          Gathering everyone's masterpieces...
+        </p>
       </section>
+
     </div>
+
   </main>
 
-  <!-- NEW: Theme switching behavior -->
+  <footer class="page-footer">
+    <span class="footer-signature">
+      made with love, dani ♡
+    </span>
+    A COLLECTION OF LITTLE THINGS WE MADE.
+    <br>
+    KEEP CREATING. KEEP EXPLORING.
+  </footer>
+
+  <button
+    class="back-to-top"
+    id="back-to-top"
+    aria-label="Back to top"
+    title="Back to top">
+    ↑
+  </button>
+
+  <!-- =========================
+       THEME & ANIMATION SCRIPTS
+       ========================= -->
+
   <script>
-    const themeSelector = document.getElementById("theme");
+    const themeButtons =
+      document.querySelectorAll(".theme-dot");
 
-    const availableThemes = [
-      "original",
-      "dark",
-      "pink",
-      "green",
-      "duke"
-    ];
+    const themeName =
+      document.getElementById("theme-name");
 
-    // Apply the selected theme.
+    const themes = {
+      original: "Original mode ✳",
+      dark: "Dark mode ☾",
+      pink: "Pink mode ♡",
+      green: "Green mode ✿",
+      duke: "Duke Blue mode 💙"
+    };
+
     function applyTheme(theme) {
-      if (!availableThemes.includes(theme)) {
+      if (!Object.hasOwn(themes, theme)) {
         theme = "original";
       }
 
       document.body.dataset.theme = theme;
-      themeSelector.value = theme;
+      themeName.textContent = themes[theme];
+
+      themeButtons.forEach(button => {
+        const active = button.dataset.color === theme;
+
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+
+      try {
+        localStorage.setItem("showcase-theme", theme);
+      } catch (error) {
+        // Themes still work without local storage.
+      }
     }
 
-    // Restore the previously selected theme.
     let savedTheme = "original";
 
     try {
-      savedTheme = localStorage.getItem("showcase-theme") || "original";
+      savedTheme =
+        localStorage.getItem("showcase-theme") || "original";
     } catch (error) {
-      // Theme switching still works if storage is unavailable.
+      // Use original theme.
     }
 
     applyTheme(savedTheme);
 
-    // Change and save the theme when the dropdown changes.
-    themeSelector.addEventListener("change", () => {
-      const selectedTheme = themeSelector.value;
-
-      applyTheme(selectedTheme);
-
-      try {
-        localStorage.setItem("showcase-theme", selectedTheme);
-      } catch (error) {
-        // Continue without saving if storage is unavailable.
-      }
+    themeButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        applyTheme(button.dataset.color);
+      });
     });
+
+    document.getElementById("back-to-top")
+      .addEventListener("click", () => {
+        const reducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        window.scrollTo({
+          top: 0,
+          behavior: reducedMotion ? "auto" : "smooth"
+        });
+      });
+
+    // Little bursts of confetti!
+
+    function confettiBurst(x, y, symbols, amount = 12) {
+      if (
+        window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches
+      ) {
+        return;
+      }
+
+      const colors = [
+        "#ff7096",
+        "#ffd166",
+        "#75c9a3",
+        "#8da9ff",
+        "#ff8c42",
+        "#c4a0ff"
+      ];
+
+      for (let i = 0; i < amount; i++) {
+        const particle = document.createElement("span");
+
+        particle.className = "particle";
+        particle.setAttribute("aria-hidden", "true");
+
+        particle.textContent =
+          symbols[Math.floor(Math.random() * symbols.length)];
+
+        particle.style.left = x + "px";
+        particle.style.top = y + "px";
+
+        particle.style.color =
+          colors[Math.floor(Math.random() * colors.length)];
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 40 + Math.random() * 100;
+
+        particle.style.setProperty(
+          "--x",
+          Math.cos(angle) * distance + "px"
+        );
+
+        particle.style.setProperty(
+          "--y",
+          Math.sin(angle) * distance + "px"
+        );
+
+        particle.style.setProperty(
+          "--rotation",
+          Math.random() * 360 + "deg"
+        );
+
+        document.body.append(particle);
+
+        setTimeout(() => particle.remove(), 850);
+      }
+    }
   </script>
 
-  <!-- =====================================================================
-       BEHAVIOR (JavaScript) — this is what the page DOES.
-       ===================================================================== -->
+  <!-- =========================
+       DATABASE & POST BEHAVIOR
+       ========================= -->
+
   <script type="module">
     import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
@@ -394,6 +1356,7 @@
     const form = document.getElementById("post-form");
     const statusEl = document.getElementById("status");
     const filterKind = document.getElementById("filter-kind");
+    const postCount = document.getElementById("post-count");
 
     if (SUPABASE_URL.startsWith("PASTE")) {
       wall.innerHTML = '<p class="empty">Not connected yet: paste the project URL and key into index.html.</p>';
@@ -406,6 +1369,14 @@
     const posts = new Map();
 
     // ---------- Showing posts ----------
+
+    const kindIcons = {
+      story: "✎",
+      song: "♫",
+      image: "✿",
+      data: "▦",
+      other: "✦"
+    };
 
     // Only allow real web links (blocks tricks like "javascript:" links).
     function safeLink(url) {
@@ -425,12 +1396,24 @@
     // for anything a user typed. (Ask in class: why does that matter?)
     function renderPost(post) {
       const card = document.createElement("article");
+
       card.className = "post";
+      card.dataset.kind = post.kind;
+
+      const top = document.createElement("div");
+      top.className = "post-top";
 
       const kind = document.createElement("span");
       kind.className = "kind";
       kind.textContent = post.kind;
-      card.append(kind);
+
+      const icon = document.createElement("span");
+      icon.className = "post-icon";
+      icon.textContent = kindIcons[post.kind] || "✦";
+      icon.setAttribute("aria-hidden", "true");
+
+      top.append(kind, icon);
+      card.append(top);
 
       const title = document.createElement("h3");
       title.textContent = post.title;
@@ -458,59 +1441,101 @@
         a.href = link;
         a.target = "_blank";
         a.rel = "noopener noreferrer";
-        a.textContent = "Open ↗";
+        a.textContent = "Explore this creation ↗";
         card.append(a);
       }
 
       const footer = document.createElement("footer");
-      const who = document.createElement("span");
-      const when = new Date(post.created_at).toLocaleString([], {
+
+      const who = document.createElement("div");
+
+      const author = document.createElement("div");
+      author.className = "author";
+      author.textContent = "by " + post.author;
+
+      const date = document.createElement("div");
+      date.className = "date";
+
+      date.textContent = new Date(
+        post.created_at
+      ).toLocaleString([], {
         dateStyle: "medium",
         timeStyle: "short"
       });
 
-      who.textContent = `${post.author} · ${when}`;
+      who.append(author, date);
 
       const likeBtn = document.createElement("button");
       likeBtn.className = "like";
-      likeBtn.textContent = `♥ ${post.likes}`;
-      likeBtn.addEventListener("click", () => likePost(post.id, likeBtn));
+      likeBtn.textContent = `♡ ${post.likes}`;
+
+      likeBtn.setAttribute(
+        "aria-label",
+        `Like ${post.title}, ${post.likes} likes`
+      );
+
+      likeBtn.addEventListener("click", () => {
+        likePost(post.id, likeBtn);
+      });
 
       footer.append(who, likeBtn);
       card.append(footer);
+
       return card;
     }
 
     // Redraw the whole wall, newest first.
-    // TRY: sort by likes instead, or filter by kind.
-    function drawWall() {
+    // Filter by the selected category.
+
+    function drawWall(animate = false) {
       const selectedKind = filterKind.value;
 
-      // Filter posts by the selected kind, then sort newest first.
       const sorted = [...posts.values()]
         .filter(post =>
-          selectedKind === "all" || post.kind === selectedKind
+          selectedKind === "all" ||
+          post.kind === selectedKind
         )
         .sort(
-          (a, b) => new Date(b.created_at) - new Date(a.created_at)
+          (a, b) =>
+            new Date(b.created_at) - new Date(a.created_at)
         );
+
+      postCount.textContent =
+        `${sorted.length} of ${posts.size} creations`;
 
       wall.replaceChildren();
 
       if (sorted.length === 0) {
-        if (selectedKind === "all") {
-          wall.innerHTML = '<p class="empty">No posts yet. Be the first!</p>';
-        } else {
-          wall.innerHTML = '<p class="empty">No posts match this category.</p>';
-        }
+        const empty = document.createElement("p");
+        empty.className = "empty";
+
+        empty.textContent = selectedKind === "all"
+          ? "✧ A blank canvas! Be the first to create something."
+          : "✧ Nothing here yet. Try another category!";
+
+        wall.append(empty);
         return;
       }
 
-      for (const post of sorted) wall.append(renderPost(post));
+      sorted.forEach((post, index) => {
+        const card = renderPost(post);
+
+        if (animate) {
+          card.classList.add("enter");
+
+          card.style.setProperty(
+            "--delay",
+            Math.min(index * 65, 400) + "ms"
+          );
+        }
+
+        wall.append(card);
+      });
     }
 
-    // Redraw the wall whenever the filter changes.
-    filterKind.addEventListener("change", drawWall);
+    filterKind.addEventListener("change", () => {
+      drawWall(true);
+    });
 
     // ---------- Talking to the database ----------
 
@@ -527,33 +1552,67 @@
         p.className = "empty";
         p.textContent = "Couldn't load posts: " + error.message;
         wall.append(p);
+        postCount.textContent = "Unable to load";
         return;
       }
 
       posts.clear();
       for (const post of data) posts.set(post.id, post);
 
-      // Enable filtering after the posts have loaded.
       filterKind.disabled = false;
 
-      drawWall();
+      drawWall(true);
     }
 
     async function likePost(id, btn) {
       btn.disabled = true;
+
+      const rect = btn.getBoundingClientRect();
+
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+
       // "rpc" calls a function that lives inside the database.
       // We can't just change the likes number directly — the database
       // doesn't allow updates. (Why might that be a good rule?)
       const { data, error } = await db.rpc("like_post", { post_id: id });
+
       btn.disabled = false;
-      if (error) { alert("Couldn't like: " + error.message); return; }
+
+      if (error) {
+        alert("Couldn't like: " + error.message);
+        return;
+      }
+
       const post = posts.get(id);
-      if (post) { post.likes = data; drawWall(); }
+
+      if (post) {
+        post.likes = data;
+
+        if (btn.isConnected) {
+          btn.textContent = `♥ ${data}`;
+
+          btn.setAttribute(
+            "aria-label",
+            `Like ${post.title}, ${data} likes`
+          );
+
+          btn.classList.remove("pop");
+          void btn.offsetWidth;
+          btn.classList.add("pop");
+        } else {
+          drawWall();
+        }
+      }
+
+      confettiBurst(x, y, ["♥", "♡", "✦", "✧"], 12);
     }
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();   // stop the browser from reloading the page
+
       const button = form.querySelector("button");
+
       button.disabled = true;
       statusEl.className = "";
       statusEl.textContent = "Posting…";
@@ -567,6 +1626,7 @@
       };
 
       const { data, error } = await db.from("posts").insert(newPost).select().single();
+
       button.disabled = false;
 
       if (error) {
@@ -575,9 +1635,24 @@
         return;
       }
 
-      statusEl.textContent = "Posted! 🎉";
+      statusEl.textContent = "You're on the wall! ✳";
+
       posts.set(data.id, data);
-      drawWall();
+
+      // Show the new creation even if another filter was selected.
+      filterKind.value = "all";
+
+      drawWall(true);
+
+      const rect = button.getBoundingClientRect();
+
+      confettiBurst(
+        rect.left + rect.width / 2,
+        rect.top + rect.height / 2,
+        ["✦", "★", "♡", "✿", "●"],
+        25
+      );
+
       // Keep the name, clear the rest.
       ["title", "body", "link"].forEach((f) => (document.getElementById(f).value = ""));
     });
@@ -591,9 +1666,21 @@
         else posts.set(change.new.id, change.new);
         drawWall();
       })
-      .subscribe();
+      .subscribe((status) => {
+        const liveDot = document.getElementById("live-dot");
+        const liveStatus = document.getElementById("live-status");
+
+        const connected = status === "SUBSCRIBED";
+
+        liveDot.classList.toggle("offline", !connected);
+
+        liveStatus.textContent = connected
+          ? "LIVE WALL"
+          : "NOT LIVE";
+      });
 
     loadPosts();
   </script>
+
 </body>
 </html>
