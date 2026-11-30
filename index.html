@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OLA's Class Showcase Wall</title>
+  <title>dani's OLA's Class Showcase Wall</title>
 
   <!-- =====================================================================
        STYLE (CSS) — this controls how everything LOOKS.
@@ -11,13 +11,71 @@
        ===================================================================== -->
   <style>
     :root {
-      --bg: #f6f3ee;          /* page background   */
-      --card: #ffffff;        /* post background   */
-      --ink: #1f1d1a;         /* main text color   */
-      --muted: #6f6a63;       /* secondary text    */
-      --accent: #c2410c;      /* buttons & links   */
-      --radius: 14px;         /* roundness of corners */
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --ink: #1f1d1a;
+      --muted: #6f6a63;
+      --accent: #c2410c;
+      --input: #ffffff;
+      --border: #d6d0c7;
+      --tag: #f1ebe3;
+      --button-text: #ffffff;
+      --radius: 14px;
       --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    /* ---------- NEW: Color themes ---------- */
+
+    /* Dark mode */
+    body[data-theme="dark"] {
+      --bg: #171717;
+      --card: #292929;
+      --ink: #f5f5f5;
+      --muted: #b5b5b5;
+      --accent: #fb923c;
+      --input: #383838;
+      --border: #525252;
+      --tag: #404040;
+      --button-text: #171717;
+    }
+
+    /* Pink mode */
+    body[data-theme="pink"] {
+      --bg: #fce7f3;
+      --card: #fff5fa;
+      --ink: #831843;
+      --muted: #9d4770;
+      --accent: #db2777;
+      --input: #ffffff;
+      --border: #f9a8d4;
+      --tag: #fbcfe8;
+      --button-text: #ffffff;
+    }
+
+    /* Green mode */
+    body[data-theme="green"] {
+      --bg: #e8f3e8;
+      --card: #f8fff8;
+      --ink: #14532d;
+      --muted: #52745c;
+      --accent: #15803d;
+      --input: #ffffff;
+      --border: #a7c9ac;
+      --tag: #d1e7d5;
+      --button-text: #ffffff;
+    }
+
+    /* Duke Blue mode */
+    body[data-theme="duke"] {
+      --bg: #e8eef9;
+      --card: #ffffff;
+      --ink: #012169;
+      --muted: #52678c;
+      --accent: #012169;
+      --input: #f8faff;
+      --border: #a8b9d8;
+      --tag: #dbe5f7;
+      --button-text: #ffffff;
     }
 
     * { box-sizing: border-box; }
@@ -28,6 +86,7 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.5;
+      transition: background-color .25s, color .25s;
     }
 
     header {
@@ -36,7 +95,17 @@
     }
 
     header h1 { margin: 0; font-size: 2.2rem; }
-    header p  { margin: .25rem 0 0; color: var(--muted); }
+    header p { margin: .25rem 0 0; color: var(--muted); }
+
+    /* ---------- NEW: Theme selector ---------- */
+    .theme-selector {
+      max-width: 220px;
+      margin: 1rem auto 0;
+    }
+
+    .theme-selector label {
+      text-align: center;
+    }
 
     main {
       max-width: 1100px;
@@ -50,6 +119,7 @@
 
     @media (max-width: 800px) {
       main { grid-template-columns: 1fr; }
+      form { position: static; }
     }
 
     /* ---------- The "new post" form ---------- */
@@ -63,15 +133,22 @@
     }
 
     form h2 { margin-top: 0; font-size: 1.2rem; }
-    label { display: block; font-size: .85rem; font-weight: 600; margin: .75rem 0 .25rem; }
+
+    label {
+      display: block;
+      font-size: .85rem;
+      font-weight: 600;
+      margin: .75rem 0 .25rem;
+    }
 
     input, select, textarea {
       width: 100%;
       padding: .55rem .65rem;
-      border: 1px solid #d6d0c7;
+      border: 1px solid var(--border);
       border-radius: 8px;
       font: inherit;
-      background: #fff;
+      background: var(--input);
+      color: var(--ink);
     }
 
     textarea { min-height: 110px; resize: vertical; }
@@ -83,17 +160,23 @@
       border-radius: 999px;
       padding: .55rem 1.1rem;
       background: var(--accent);
-      color: white;
+      color: var(--button-text);
       font-weight: 600;
     }
 
     button:disabled { opacity: .5; cursor: wait; }
     form button { margin-top: 1rem; width: 100%; }
 
-    #status { font-size: .85rem; color: var(--muted); min-height: 1.2em; margin-top: .5rem; }
-    #status.error { color: #b91c1c; }
+    #status {
+      font-size: .85rem;
+      color: var(--muted);
+      min-height: 1.2em;
+      margin-top: .5rem;
+    }
 
-    /* ---------- NEW: Filter dropdown ---------- */
+    #status.error { color: #dc2626; }
+
+    /* ---------- Filter dropdown ---------- */
     .filter-bar {
       background: var(--card);
       padding: 1rem 1.1rem;
@@ -131,7 +214,7 @@
       font-weight: 700;
       padding: .15rem .55rem;
       border-radius: 999px;
-      background: #f1ebe3;
+      background: var(--tag);
       color: var(--muted);
     }
 
@@ -157,7 +240,15 @@
       padding: .2rem .7rem;
     }
 
-    .empty { color: var(--muted); text-align: center; grid-column: 1 / -1; }
+    .empty {
+      color: var(--muted);
+      text-align: center;
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 800px) {
+      form { position: static; }
+    }
   </style>
 </head>
 <body>
@@ -167,8 +258,20 @@
        ===================================================================== -->
   <header>
     <!-- TRY: make this your own title -->
-    <h1>OLA's Class Showcase Wall</h1>
+    <h1>dani's OLA's Class Showcase Wall</h1>
     <p>Stories, songs, images and data sites made this semester.</p>
+
+    <!-- NEW: Theme selection dropdown -->
+    <div class="theme-selector">
+      <label for="theme">Choose your theme</label>
+      <select id="theme">
+        <option value="original">☀️ Original mode</option>
+        <option value="dark">🌙 Dark mode</option>
+        <option value="pink">🌸 Pink mode</option>
+        <option value="green">🌿 Green mode</option>
+        <option value="duke">💙 Duke Blue mode</option>
+      </select>
+    </div>
   </header>
 
   <main>
@@ -203,7 +306,7 @@
     </form>
 
     <div>
-      <!-- NEW: Dropdown to filter existing posts by kind -->
+      <!-- Dropdown to filter existing posts by kind -->
       <div class="filter-bar">
         <label for="filter-kind">Filter posts by kind</label>
         <select id="filter-kind" disabled>
@@ -221,6 +324,53 @@
       </section>
     </div>
   </main>
+
+  <!-- NEW: Theme switching behavior -->
+  <script>
+    const themeSelector = document.getElementById("theme");
+
+    const availableThemes = [
+      "original",
+      "dark",
+      "pink",
+      "green",
+      "duke"
+    ];
+
+    // Apply the selected theme.
+    function applyTheme(theme) {
+      if (!availableThemes.includes(theme)) {
+        theme = "original";
+      }
+
+      document.body.dataset.theme = theme;
+      themeSelector.value = theme;
+    }
+
+    // Restore the previously selected theme.
+    let savedTheme = "original";
+
+    try {
+      savedTheme = localStorage.getItem("showcase-theme") || "original";
+    } catch (error) {
+      // Theme switching still works if storage is unavailable.
+    }
+
+    applyTheme(savedTheme);
+
+    // Change and save the theme when the dropdown changes.
+    themeSelector.addEventListener("change", () => {
+      const selectedTheme = themeSelector.value;
+
+      applyTheme(selectedTheme);
+
+      try {
+        localStorage.setItem("showcase-theme", selectedTheme);
+      } catch (error) {
+        // Continue without saving if storage is unavailable.
+      }
+    });
+  </script>
 
   <!-- =====================================================================
        BEHAVIOR (JavaScript) — this is what the page DOES.
@@ -243,8 +393,6 @@
     const wall = document.getElementById("wall");
     const form = document.getElementById("post-form");
     const statusEl = document.getElementById("status");
-
-    // NEW: Get the filter dropdown.
     const filterKind = document.getElementById("filter-kind");
 
     if (SUPABASE_URL.startsWith("PASTE")) {
@@ -289,6 +437,7 @@
       card.append(title);
 
       const link = post.link ? safeLink(post.link) : null;
+
       if (link && post.kind === "image" && looksLikeImage(link)) {
         const img = document.createElement("img");
         img.src = link;
@@ -315,7 +464,11 @@
 
       const footer = document.createElement("footer");
       const who = document.createElement("span");
-      const when = new Date(post.created_at).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+      const when = new Date(post.created_at).toLocaleString([], {
+        dateStyle: "medium",
+        timeStyle: "short"
+      });
+
       who.textContent = `${post.author} · ${when}`;
 
       const likeBtn = document.createElement("button");
@@ -331,12 +484,13 @@
     // Redraw the whole wall, newest first.
     // TRY: sort by likes instead, or filter by kind.
     function drawWall() {
-      // NEW: Get the selected kind from the dropdown.
       const selectedKind = filterKind.value;
 
-      // NEW: Filter posts by kind, then sort newest first.
+      // Filter posts by the selected kind, then sort newest first.
       const sorted = [...posts.values()]
-        .filter(post => selectedKind === "all" || post.kind === selectedKind)
+        .filter(post =>
+          selectedKind === "all" || post.kind === selectedKind
+        )
         .sort(
           (a, b) => new Date(b.created_at) - new Date(a.created_at)
         );
@@ -355,7 +509,7 @@
       for (const post of sorted) wall.append(renderPost(post));
     }
 
-    // NEW: Redraw the wall whenever the dropdown selection changes.
+    // Redraw the wall whenever the filter changes.
     filterKind.addEventListener("change", drawWall);
 
     // ---------- Talking to the database ----------
@@ -375,10 +529,11 @@
         wall.append(p);
         return;
       }
+
       posts.clear();
       for (const post of data) posts.set(post.id, post);
 
-      // NEW: Enable filtering after the posts have loaded.
+      // Enable filtering after the posts have loaded.
       filterKind.disabled = false;
 
       drawWall();
